@@ -13,6 +13,74 @@ replaced by verified ownership classes.
 > **This repository contains no game files, code or assets.** You need your own
 > legally obtained copy of the title. See [docs/asset-policy.md](docs/asset-policy.md).
 
+## Performance
+
+Measured on the development machine: Intel Core i9-13900K, NVIDIA GeForce
+RTX 4090 (driver 610.88), 32 GB of RAM, NVMe SSD, Windows 11, 2560x1440, Series X
+profile, DLSS upscaling. Frame rates are rendered frames, without frame
+generation.
+
+| Where | Frame rate |
+| --- | --- |
+| Open world, typical play | **26 to 33 fps** |
+| Sprinting or driving into areas that are still streaming in | lower and less even (about 20 to 24 fps on a fixed sprint route), with occasional hitches while textures arrive |
+| First start of a new runtime | about 14 fps for its first 20 seconds; the game then restarts by itself once |
+| While the shader cache builds in the background | lower, until the build finishes |
+
+The title's own frame pacing targets 30 fps; DLSS frame generation (RTX 40 and
+50) or FSR 3 frame generation raises the frames shown on top of these figures.
+The F3 panel and the window title show the live frame rate.
+
+## Download and play
+
+1. Download `Vicio-<version>-win-x64.zip` from the
+   [latest release](https://github.com/dexter363/Vicio/releases/latest) and
+   extract it anywhere. Keep its files together.
+2. Copy the two files in its `plugins` folder into a folder named `plugins`
+   beside your own dump's `game_scarlett_master.exe`.
+3. Start `Vicio.exe`. It looks for the game by itself; otherwise set the
+   game's path under Settings. The files are not signed: Windows may ask you
+   to choose "More info", then "Run anyway".
+
+| In the release | What it is |
+| --- | --- |
+| `Vicio.exe` | The launcher, self-contained (no .NET install needed) |
+| `victory.launcher.json` | Launcher settings: runtime, game and launch profiles |
+| `variables.txt` | The game options the launcher offers under Settings, Game options |
+| `runtime\victory.exe` | The runtime the launcher starts |
+| `runtime\kbm_prompt_glyphs.gfx` | Keyboard and mouse prompt glyphs |
+| `runtime\native_input_ctl.exe` | Control tool for the native input plugin |
+| `plugins\ScriptHookV.dll` | Script hook and plugin loader (an OpenVHook build) |
+| `plugins\victory_native_input.asi` | Native keyboard and mouse input |
+
+## The launcher
+
+- **Play** starts the game at once. An unfinished shader cache keeps building
+  in the background at lower priority while you play, shown in a banner at
+  the bottom; expect many `victory.exe` worker processes until it is done.
+- **Mods** lists the script and ASI plugins loaded with the game, and patch
+  sets; switches take effect at the next launch. Switch off
+  `victory_native_input.asi` to play on a controller only.
+- **Save games** and **Settings** (General, Game options, Shader cache,
+  Session history, Advanced). Game options come from `variables.txt`; launch
+  profiles live in `victory.launcher.json`.
+- **Keyboard and mouse** work through the native input plugin, which the
+  default launch profile switches on (`VICTORY_NATIVE_INPUT_ENABLE=1`), with
+  keyboard and mouse prompts in the game. The default profile also leaves the
+  cursor free (`VICTORY_MOUSE_CAPTURE=0`).
+- **Each run keeps its evidence**: the launcher's output, the plugins loaded and
+  frame statistics under `%LOCALAPPDATA%\victory\launcher\runs`, and the
+  runtime's `vicio-play-<date>-<time>-<number>.log` under
+  `%LOCALAPPDATA%\victory\logs`.
+- **In the game**, F1 opens the settings menu and F3 the stats panel.
+- **From a command prompt**, `Vicio.exe --help` lists `launch`, `config`,
+  `plugins` and the other commands. Details: [docs/launcher.md](docs/launcher.md).
+
+Known limitations: frame rate drops and hitches while new areas stream in;
+the first launch of a new runtime is slow while the shader cache builds; ray
+tracing is slow and incomplete (F1 marks it so), and a few effects (heat haze,
+some decals) are left out.
+
 ## Origin
 
 This project starts from [trustno1-coder/VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA)
@@ -32,7 +100,8 @@ source in its module documentation.
   resource classes move to explicit transfers once their producers, consumers
   and lifetimes are mapped.
 - The launcher ([launcher/](launcher), [docs/launcher.md](docs/launcher.md))
-  manages profiles, variables, precaching, live settings and hot patch sets.
+  manages profiles, variables, plugins, precaching, live settings and hot patch
+  sets; see [The launcher](#the-launcher).
 
 ## Build
 
@@ -66,7 +135,8 @@ files or compiled outputs belong in this repository.
 The following upstream guide is retained as baseline setup, compatibility,
 logging, options, known limitations and attribution. Its download links, release
 names and reported measurements refer to VIctory-NVIDIA, not to a tested
-Vicio release. Use the build instructions above for this repository.
+Vicio release. For Vicio, use [Performance](#performance),
+[Download and play](#download-and-play) and the build instructions above.
 
 ## VIctory on NVIDIA
 
