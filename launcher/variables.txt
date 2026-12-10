@@ -1,0 +1,21 @@
+# Optional variable catalog for Vicio.
+# Entries are available choices; nothing is enabled until added to a profile.
+
+# Enable the native keyboard and mouse plugin.
+VICTORY_NATIVE_INPUT_ENABLE=1
+# Show keyboard and mouse button glyphs.
+VICTORY_KBM_PROMPTS=1
+# Let the runtime capture the mouse.
+VICTORY_MOUSE_CAPTURE=0
+# Let the runtime warp the mouse pointer.
+VICTORY_MOUSE_WARP=0
+# Show the frame-rate line.
+VICTORY_FPS_LINE=1
+# Show the frame-time graph.
+VICTORY_PERF_GRAPH=1
+# Show the detailed statistics panel.
+VICTORY_PANEL=0
+# Runtime log levels.
+VICTORY_LOG=info,stats=info
+# Record explicit hitch diagnostics for run reports.
+VICTORY_HITCH_TRACE=1

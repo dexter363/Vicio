@@ -1,0 +1,5 @@
+[build]
+jobs = 12
+
+[alias]
+xtask = "run --quiet --package xtask --"

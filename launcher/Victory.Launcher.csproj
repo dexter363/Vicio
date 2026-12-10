@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <StartupObject>Victory.Launcher.Program</StartupObject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Vicio</AssemblyName>
+    <Product>Vicio</Product>
+    <Title>Vicio</Title>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <PublishTrimmed>false</PublishTrimmed>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+    <BaseOutputPath>../target/launcher/bin/</BaseOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="obj/**;bin/**" />
+    <EmbeddedResource Include="../scripts/get-nvidia-sdks.ps1;../scripts/get-amd-fsr.ps1;../scripts/get-mfg-unlocker.ps1;../scripts/get-d3d12.ps1;../scripts/sdk-download-progress.ps1" LogicalName="Victory.Sdk.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

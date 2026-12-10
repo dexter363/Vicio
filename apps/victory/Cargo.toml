@@ -1,0 +1,45 @@
+[package]
+name = "victory"
+description = "Command-line front end: inspect, census, convert, run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+victory-core.workspace = true
+victory-pe.workspace = true
+victory-loader.workspace = true
+victory-hle.workspace = true
+victory-shader = { workspace = true, features = ["host"] }
+victory-game.workspace = true
+victory-formats.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+walkdir.workspace = true
+
+# The hot build (`--cfg victory_hot`, tools/hot.ps1) links the runtime crates
+# from victory_runtime.dll instead of statically.
+[target.'cfg(victory_hot)'.dependencies]
+victory-runtime = { path = "../../crates/victory-runtime" }
+
+[features]
+# The in-game debugger (`tools\build.ps1 -Profile debugger`); off in the play build.
+debugger = ["victory-hle/debugger", "victory-runtime/debugger"]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "victory-core/diagnostics",
+    "victory-hle/diagnostics",
+    "victory-loader/diagnostics",
+    "victory-shader/diagnostics",
+    "victory-runtime/diagnostics",
+]
+
+[lints]
+workspace = true

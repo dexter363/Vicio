@@ -1,0 +1,23 @@
+[package]
+name = "victory-hot"
+description = "Hot build only: the reloadable functions, linked against victory_runtime.dll."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["dylib"]
+
+[dependencies]
+victory-runtime = { path = "../victory-runtime" }
+
+# The features victory.exe was built with, so that the hot modules see the same
+# `cfg(feature)` as the runtime's copy of them.
+[features]
+diagnostics = ["victory-runtime/diagnostics"]
+debugger = ["victory-runtime/debugger"]
+
+[lints]
+workspace = true
