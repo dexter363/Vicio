@@ -36,9 +36,7 @@ The F3 panel and the window title show the live frame rate.
 1. Download `Vicio-<version>-win-x64.zip` from the
    [latest release](https://github.com/dexter363/Vicio/releases/latest) and
    extract it anywhere. Keep its files together.
-2. Copy the two files in its `plugins` folder into a folder named `plugins`
-   beside your own dump's `game_scarlett_master.exe`.
-3. Start `Vicio.exe`. It looks for the game by itself; otherwise set the
+2. Start `Vicio.exe`. It looks for the game by itself; otherwise set the
    game's path under Settings. The files are not signed: Windows may ask you
    to choose "More info", then "Run anyway".
 
